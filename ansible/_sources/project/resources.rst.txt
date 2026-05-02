@@ -1,0 +1,17 @@
+.. SPDX-FileCopyrightText: 2025 Gerald Wiese
+..
+.. SPDX-License-Identifier: GPL-3.0-or-later
+
+Resources
+=========
+
+This project implies to use and maintain the following resources:
+
+* Source code: https://codeberg.org/gnuhealth/ansible
+* Docs source: https://codeberg.org/gnuhealth/documentation/src/branch/main/ansible
+* | PyPI package `gnuhealth-all-modules`:
+  | https://pypi.org/project/gnuhealth-all-modules/
+  | https://gitlab.com/geraldwiese/gnu-health-all-modules-pypi
+* | Docker images used for testing and building docs:
+  | https://hub.docker.com/u/gnuhealth
+  | https://gitlab.com/gnu-health/docker

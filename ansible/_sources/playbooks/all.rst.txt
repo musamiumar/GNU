@@ -1,0 +1,10 @@
+.. SPDX-FileCopyrightText: 2023 Gerald Wiese
+..
+.. SPDX-License-Identifier: GPL-3.0-or-later
+
+all
+===
+
+This playbook is intended to combine the minimal steps for GNU Health, Orthanc, DHIS2 & Thalamus installation.
+
+See chapter ``Examples -> Testing -> One system - multiple applications`` for instructions how to use it.

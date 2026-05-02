@@ -1,0 +1,173 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4.2. Production &mdash; GNU Health - Ansible Deployment  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinxcontrib-images/LightBox2/lightbox2/dist/css/lightbox.min.css?v=6e7d0de0" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinxcontrib-images/LightBox2/lightbox2-customize/pointer.css?v=c97663ff" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=09d30430" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/sphinxcontrib-images/LightBox2/lightbox2/dist/js/lightbox-plus-jquery.min.js?v=f0ca4bb6"></script>
+      <script src="../../_static/sphinxcontrib-images/LightBox2/lightbox2-customize/jquery-noconflict.js?v=12818e64"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="4.2.1. Low budget" href="small.html" />
+    <link rel="prev" title="4.1.4. One application - multiple systems" href="../testing/one_application_multiple_systems.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            GNU Health - Ansible Deployment
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../overview.html">1. Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../playbooks/index.html">2. Playbooks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../roles/index.html">3. Roles</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">4. Examples</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../testing/index.html">4.1. Testing</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">4.2. Production</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="small.html">4.2.1. Low budget</a></li>
+<li class="toctree-l3"><a class="reference internal" href="extended.html">4.2.2. Extended</a></li>
+<li class="toctree-l3"><a class="reference internal" href="community_server.html">4.2.3. Community Server</a></li>
+<li class="toctree-l3"><a class="reference internal" href="test_server.html">4.2.4. Test Server</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../security_and_sysadmin/index.html">5. Security &amp; System Administration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../project/index.html">6. Project Information</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">GNU Health - Ansible Deployment</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html"><span class="section-number">4. </span>Examples</a></li>
+      <li class="breadcrumb-item active"><span class="section-number">4.2. </span>Production</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/examples/production/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="production">
+<h1><span class="section-number">4.2. </span>Production<a class="headerlink" href="#production" title="Link to this heading"></a></h1>
+<p>This chapter contains two examples to build on and some general hints for productive use.
+While the examples can be used as a base they obviously don’t obsolete a specific analysis and implementation of individual needs.</p>
+<p>Furthermore the deployment of a community server and a test server is documented as well.
+Those are not used in an applied medical context but still in productive use.</p>
+<p>Some advices apply for both examples:</p>
+<ul class="simple">
+<li><p>Use strong, randomly generated passwords - e.g. 20 partly special characters. Check the password manager KeePassXC if you don’t know how.</p></li>
+<li><p>Do not use a password more than one time. This does not only reduce the risk of losing a global password but also avoids confusing different servers.</p></li>
+<li><p>Deactivate password based SSH and use keys instead.</p></li>
+<li><p>Avoid home folders on servers for administration tasks: If one admin leaves, another one should still have e.g. the Ansible directory</p></li>
+<li><p>When using Incus - no matter if for testing or production - use <a class="reference external" href="https://linuxcontainers.org/incus/docs/main/networks/">networks</a> &amp;
+<a class="reference external" href="https://linuxcontainers.org/incus/docs/main/projects/">projects</a> to separate different areas of work.
+Note that profiles are also target of configuration options inside projects.</p></li>
+</ul>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="small.html">4.2.1. Low budget</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="small.html#requirements">4.2.1.1. Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="small.html#verify-configure-ssh">4.2.1.2. Verify &amp; Configure SSH</a></li>
+<li class="toctree-l2"><a class="reference internal" href="small.html#prepare-inventory">4.2.1.3. Prepare inventory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="small.html#run-the-playbook">4.2.1.4. Run the playbook</a></li>
+<li class="toctree-l2"><a class="reference internal" href="small.html#prepare-desktop-inventory">4.2.1.5. Prepare desktop inventory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="small.html#run-desktop-playbook">4.2.1.6. Run desktop playbook</a></li>
+<li class="toctree-l2"><a class="reference internal" href="small.html#check-the-new-system">4.2.1.7. Check the new system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="small.html#testing-with-incus">4.2.1.8. Testing with Incus</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="extended.html">4.2.2. Extended</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="extended.html#prepare-incus-host">4.2.2.1. Prepare Incus host</a></li>
+<li class="toctree-l2"><a class="reference internal" href="extended.html#prepare-incus-instances">4.2.2.2. Prepare Incus instances</a></li>
+<li class="toctree-l2"><a class="reference internal" href="extended.html#prepare-controller">4.2.2.3. Prepare controller</a></li>
+<li class="toctree-l2"><a class="reference internal" href="extended.html#run-playbooks">4.2.2.4. Run playbooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="extended.html#check-the-new-system">4.2.2.5. Check the new system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="extended.html#explore-the-monitoring-system">4.2.2.6. Explore the monitoring system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="extended.html#disaster-recovery">4.2.2.7. Disaster Recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="extended.html#limitations">4.2.2.8. Limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="community_server.html">4.2.3. Community Server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="test_server.html">4.2.4. Test Server</a></li>
+</ul>
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../testing/one_application_multiple_systems.html" class="btn btn-neutral float-left" title="4.1.4. One application - multiple systems" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="small.html" class="btn btn-neutral float-right" title="4.2.1. Low budget" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Leibniz University Hannover, Gerald Wiese.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,16 @@
+.. SPDX-FileCopyrightText: 2023 Gerald Wiese
+..
+.. SPDX-License-Identifier: GPL-3.0-or-later
+
+Security & System Administration
+================================
+.. toctree::
+   :maxdepth: 2
+   :caption: Contents:
+
+   vault
+   ssh
+   updates
+   backup
+   firewall
+   monitoring

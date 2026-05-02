@@ -1,0 +1,167 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3.14. nftables &mdash; GNU Health - Ansible Deployment  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinxcontrib-images/LightBox2/lightbox2/dist/css/lightbox.min.css?v=6e7d0de0" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinxcontrib-images/LightBox2/lightbox2-customize/pointer.css?v=c97663ff" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=09d30430" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/sphinxcontrib-images/LightBox2/lightbox2/dist/js/lightbox-plus-jquery.min.js?v=f0ca4bb6"></script>
+      <script src="../_static/sphinxcontrib-images/LightBox2/lightbox2-customize/jquery-noconflict.js?v=12818e64"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="3.15. nginx" href="nginx.html" />
+    <link rel="prev" title="3.13. mygnuhealth" href="mygnuhealth.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            GNU Health - Ansible Deployment
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">1. Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../playbooks/index.html">2. Playbooks</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">3. Roles</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="alloy.html">3.1. alloy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="barman.html">3.2. barman</a></li>
+<li class="toctree-l2"><a class="reference internal" href="certificate.html">3.3. certificate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check.html">3.4. check</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dhis2.html">3.5. dhis2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fail2ban.html">3.6. fail2ban</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gnuhealth.html">3.7. gnuhealth</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gnuhealth-client.html">3.8. gnuhealth-client</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gpg.html">3.9. gpg</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gunicorn.html">3.10. gunicorn</a></li>
+<li class="toctree-l2"><a class="reference internal" href="locale.html">3.11. locale</a></li>
+<li class="toctree-l2"><a class="reference internal" href="logwatch.html">3.12. logwatch</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mygnuhealth.html">3.13. mygnuhealth</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">3.14. nftables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nginx.html">3.15. nginx</a></li>
+<li class="toctree-l2"><a class="reference internal" href="orthanc.html">3.16. orthanc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plg.html">3.17. plg</a></li>
+<li class="toctree-l2"><a class="reference internal" href="postfix.html">3.18. postfix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="postgresql.html">3.19. postgresql</a></li>
+<li class="toctree-l2"><a class="reference internal" href="restic.html">3.20. restic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ssh.html">3.21. ssh</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ssmtp.html">3.22. ssmtp</a></li>
+<li class="toctree-l2"><a class="reference internal" href="systemd-alert.html">3.23. systemd-alert</a></li>
+<li class="toctree-l2"><a class="reference internal" href="test-server.html">3.24. test-server</a></li>
+<li class="toctree-l2"><a class="reference internal" href="thalamus.html">3.25. thalamus</a></li>
+<li class="toctree-l2"><a class="reference internal" href="timezone.html">3.26. timezone</a></li>
+<li class="toctree-l2"><a class="reference internal" href="unattended-upgrades.html">3.27. unattended-upgrades</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/index.html">4. Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../security_and_sysadmin/index.html">5. Security &amp; System Administration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../project/index.html">6. Project Information</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">GNU Health - Ansible Deployment</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html"><span class="section-number">3. </span>Roles</a></li>
+      <li class="breadcrumb-item active"><span class="section-number">3.14. </span>nftables</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/roles/nftables.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="nftables">
+<h1><span class="section-number">3.14. </span>nftables<a class="headerlink" href="#nftables" title="Link to this heading"></a></h1>
+<p>This role installs nftables, applies a config template and restarts the service if something changed.
+The template is kept very simple and sets the policy for outgoing and forwarded traffic to accept but regulates the input chain:
+Traffic from the loopback interface, ICMP (pings) and responses to outgoing traffic are allowed in the template.
+Furthermore traffic that matches the configurable lines is allowed but otherwise the input policy is drop.</p>
+<ul class="simple">
+<li><p><strong>Parameters</strong>:</p>
+<ul>
+<li><p>nft_network_interface: Network interface(s) used in lines for template</p></li>
+<li><p>nft_internal_subnet: Subnet IP range used in lines for template</p></li>
+<li><p>nft_allow_input_lines: Lines to put into template in order to allow specific network traffic</p></li>
+</ul>
+</li>
+<li><p><strong>Defaults</strong>:</p>
+<ul>
+<li><p>nft_template_comment: Comment put on top of every template delivered by Ansible</p></li>
+</ul>
+</li>
+</ul>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="mygnuhealth.html" class="btn btn-neutral float-left" title="3.13. mygnuhealth" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="nginx.html" class="btn btn-neutral float-right" title="3.15. nginx" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Leibniz University Hannover, Gerald Wiese.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

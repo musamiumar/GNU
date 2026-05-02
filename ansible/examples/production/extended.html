@@ -1,0 +1,580 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4.2.2. Extended &mdash; GNU Health - Ansible Deployment  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinxcontrib-images/LightBox2/lightbox2/dist/css/lightbox.min.css?v=6e7d0de0" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinxcontrib-images/LightBox2/lightbox2-customize/pointer.css?v=c97663ff" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=09d30430" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/sphinxcontrib-images/LightBox2/lightbox2/dist/js/lightbox-plus-jquery.min.js?v=f0ca4bb6"></script>
+      <script src="../../_static/sphinxcontrib-images/LightBox2/lightbox2-customize/jquery-noconflict.js?v=12818e64"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="4.2.3. Community Server" href="community_server.html" />
+    <link rel="prev" title="4.2.1. Low budget" href="small.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            GNU Health - Ansible Deployment
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../overview.html">1. Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../playbooks/index.html">2. Playbooks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../roles/index.html">3. Roles</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">4. Examples</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../testing/index.html">4.1. Testing</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">4.2. Production</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="small.html">4.2.1. Low budget</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">4.2.2. Extended</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#prepare-incus-host">4.2.2.1. Prepare Incus host</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#prepare-incus-instances">4.2.2.2. Prepare Incus instances</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#prepare-controller">4.2.2.3. Prepare controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#run-playbooks">4.2.2.4. Run playbooks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#check-the-new-system">4.2.2.5. Check the new system</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#explore-the-monitoring-system">4.2.2.6. Explore the monitoring system</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#disaster-recovery">4.2.2.7. Disaster Recovery</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#limitations">4.2.2.8. Limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="community_server.html">4.2.3. Community Server</a></li>
+<li class="toctree-l3"><a class="reference internal" href="test_server.html">4.2.4. Test Server</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../security_and_sysadmin/index.html">5. Security &amp; System Administration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../project/index.html">6. Project Information</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">GNU Health - Ansible Deployment</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html"><span class="section-number">4. </span>Examples</a></li>
+          <li class="breadcrumb-item"><a href="index.html"><span class="section-number">4.2. </span>Production</a></li>
+      <li class="breadcrumb-item active"><span class="section-number">4.2.2. </span>Extended</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/examples/production/extended.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="extended">
+<h1><span class="section-number">4.2.2. </span>Extended<a class="headerlink" href="#extended" title="Link to this heading"></a></h1>
+<p>This example implies more subsystems and virtualization using Incus.
+It is meant to be a more extended base for productive settings and contains various components of other free software projects for system administration.
+While this base is automated and tested there will always be specific needs for your inidividual setup to add or change.
+The system to be constructed will look like this:</p>
+<figure class="align-default" id="id1">
+<img alt="../../_images/ansible_structure_prod_ext.png" src="../../_images/ansible_structure_prod_ext.png" />
+<figcaption>
+<p><span class="caption-text">Overview of the system to be created.
+The directed arrows represent connection requests that still expect responses.
+All ports are only TCP.
+Arrows entering the Incus host imply an Incus proxy to forward the request.
+Icons that are not specific software logos taken from flaticon.com.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>In this example we are using the following host names associated with the following IP addresses:</p>
+<ul class="simple">
+<li><p><strong>nginx-web.incus</strong>:              10.6.242.111</p></li>
+<li><p><strong>gnuhealth-his.incus</strong>:          10.6.242.112</p></li>
+<li><p><strong>postgresql-db.incus</strong>:          10.6.242.113</p></li>
+<li><p><strong>certificate-authority.incus</strong>:  10.6.242.114</p></li>
+<li><p><strong>backup.incus</strong>:                 10.6.242.115</p></li>
+<li><p><strong>monitor.incus</strong>:                10.6.242.116</p></li>
+<li><p><strong>controller.incus</strong>:             10.6.242.117</p></li>
+<li><p><strong>disaster-recovery.incus</strong>:      10.6.242.121</p></li>
+<li><p><strong>client.incus</strong>:                 10.6.242.131</p></li>
+</ul>
+<section id="prepare-incus-host">
+<h2><span class="section-number">4.2.2.1. </span>Prepare Incus host<a class="headerlink" href="#prepare-incus-host" title="Link to this heading"></a></h2>
+<p>First thing to do is to set up the Incus host. This might also be a cluster but how to set up a cluster is out of this scope.</p>
+<p>For that <a class="reference external" href="https://linuxcontainers.org/incus/docs/main/installing/">install Incus</a> on a Debian host, e.g. using Zabbly APT instructions for stable repository <a class="reference external" href="https://github.com/zabbly/incus">here</a>.</p>
+<p>Next apply <a class="reference external" href="https://linuxcontainers.org/incus/docs/main/reference/server_settings/">production settings</a> for Incus.</p>
+<p>Add your user to the <code class="docutils literal notranslate"><span class="pre">incus-admin</span></code> group:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>usermod<span class="w"> </span>-aG<span class="w"> </span>incus-admin<span class="w"> </span><span class="nv">$USER</span>
+<span class="gp">$ </span>newgrp<span class="w"> </span>incus-admin
+</pre></div>
+</div>
+<p>Initialize Incus and keep default values except setting IPv6 to <cite>none</cite> (otherwise change IP addresses throughout the whole example and corresponding inventory):</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>incus<span class="w"> </span>admin<span class="w"> </span>init
+</pre></div>
+</div>
+<p>Now create a network and a project that uses the network and is activated:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>incus<span class="w"> </span>network<span class="w"> </span>create<span class="w"> </span>incusbrgh
+<span class="gp">$ </span>incus<span class="w"> </span>network<span class="w"> </span><span class="nb">set</span><span class="w"> </span>incusbrgh<span class="w"> </span>ipv4.address<span class="w"> </span><span class="m">10</span>.6.242.1/24
+<span class="gp">$ </span>incus<span class="w"> </span>network<span class="w"> </span><span class="nb">set</span><span class="w"> </span>incusbrgh<span class="w"> </span>ipv6.address<span class="w"> </span>none
+<span class="gp">$ </span>incus<span class="w"> </span>project<span class="w"> </span>create<span class="w"> </span>gnuhealth
+<span class="gp">$ </span>incus<span class="w"> </span>project<span class="w"> </span>switch<span class="w"> </span>gnuhealth
+<span class="gp">$ </span>incus<span class="w"> </span>profile<span class="w"> </span>edit<span class="w"> </span>default
+</pre></div>
+</div>
+<p>The network device <cite>eth0</cite> should be configured such that it uses the newly created network. Meanwhile we also define a root disk device:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">devices</span><span class="p">:</span>
+  <span class="n">eth0</span><span class="p">:</span>
+    <span class="n">name</span><span class="p">:</span> <span class="n">eth0</span>
+    <span class="n">network</span><span class="p">:</span> <span class="n">incusbrgh</span>
+    <span class="nb">type</span><span class="p">:</span> <span class="n">nic</span>
+  <span class="n">root</span><span class="p">:</span>
+    <span class="n">path</span><span class="p">:</span> <span class="o">/</span>
+    <span class="n">pool</span><span class="p">:</span> <span class="n">default</span>
+    <span class="nb">type</span><span class="p">:</span> <span class="n">disk</span>
+</pre></div>
+</div>
+<p>Later on we will set up a monitoring server to grab metrics and logs from the Incus host.
+Prepare this by the following configuration:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>incus<span class="w"> </span>config<span class="w"> </span>edit
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">config</span><span class="p">:</span>
+  <span class="n">core</span><span class="o">.</span><span class="n">metrics_address</span><span class="p">:</span> <span class="p">:</span><span class="mi">8444</span>
+  <span class="n">loki</span><span class="o">.</span><span class="n">api</span><span class="o">.</span><span class="n">url</span><span class="p">:</span> <span class="n">http</span><span class="p">:</span><span class="o">//</span><span class="n">localhost</span><span class="p">:</span><span class="mi">3100</span>
+  <span class="n">loki</span><span class="o">.</span><span class="n">instance</span><span class="p">:</span> <span class="n">incus</span>
+</pre></div>
+</div>
+<p>Now generate and trust a certificate for accessing the metrics (see <a class="reference external" href="https://linuxcontainers.org/incus/docs/main/metrics/">Incus docs</a> for further information):</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>openssl<span class="w"> </span>req<span class="w"> </span>-x509<span class="w"> </span>-newkey<span class="w"> </span>ec<span class="w"> </span>-pkeyopt<span class="w"> </span>ec_paramgen_curve:secp384r1<span class="w"> </span>-sha384<span class="w"> </span>-keyout<span class="w"> </span>metrics.key<span class="w"> </span>-nodes<span class="w"> </span>-out<span class="w"> </span>metrics.crt<span class="w"> </span>-days<span class="w"> </span><span class="m">3650</span><span class="w"> </span>-subj<span class="w"> </span><span class="s2">&quot;/CN=metrics.local&quot;</span>
+<span class="gp">$ </span>incus<span class="w"> </span>config<span class="w"> </span>trust<span class="w"> </span>add-certificate<span class="w"> </span>metrics.crt<span class="w"> </span>--type<span class="o">=</span>metrics
+</pre></div>
+</div>
+<p>Finally open the Nftables config:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>nano<span class="w"> </span>/etc/nftables.conf
+</pre></div>
+</div>
+<p>Modify the chain input block like this and leave the rest untouched:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">table</span> <span class="n">inet</span> <span class="nb">filter</span> <span class="p">{</span>
+      <span class="n">chain</span> <span class="nb">input</span> <span class="p">{</span>
+               <span class="c1"># Default policy: drop</span>
+               <span class="nb">type</span> <span class="nb">filter</span> <span class="n">hook</span> <span class="nb">input</span> <span class="n">priority</span> <span class="nb">filter</span><span class="p">;</span> <span class="n">policy</span> <span class="n">drop</span><span class="p">;</span>
+
+               <span class="c1"># Allow local network interface, ping and established connections</span>
+               <span class="n">iif</span> <span class="s2">&quot;lo&quot;</span> <span class="n">accept</span>
+               <span class="n">meta</span> <span class="n">l4proto</span> <span class="p">{</span> <span class="n">icmp</span><span class="p">,</span> <span class="n">ipv6</span><span class="o">-</span><span class="n">icmp</span> <span class="p">}</span> <span class="n">accept</span>
+               <span class="n">ct</span> <span class="n">state</span> <span class="n">established</span><span class="p">,</span><span class="n">related</span> <span class="n">accept</span>
+
+               <span class="c1"># Allow DNS &amp; DHCP</span>
+               <span class="n">ip6</span> <span class="n">daddr</span> <span class="n">fe80</span><span class="p">::</span><span class="o">/</span><span class="mi">64</span> <span class="n">udp</span> <span class="n">dport</span> <span class="n">dhcpv6</span><span class="o">-</span><span class="n">client</span> <span class="n">accept</span>
+               <span class="n">iifname</span> <span class="p">{</span> <span class="n">incusbrgh</span><span class="p">,</span> <span class="n">incusbr0</span> <span class="p">}</span> <span class="n">tcp</span> <span class="n">dport</span> <span class="mi">53</span> <span class="n">accept</span>
+               <span class="n">iifname</span> <span class="p">{</span> <span class="n">incusbrgh</span><span class="p">,</span> <span class="n">incusbr0</span> <span class="p">}</span> <span class="n">udp</span> <span class="n">dport</span> <span class="mi">53</span> <span class="n">accept</span>
+               <span class="n">iifname</span> <span class="p">{</span> <span class="n">incusbrgh</span><span class="p">,</span> <span class="n">incusbr0</span> <span class="p">}</span> <span class="n">udp</span> <span class="n">dport</span> <span class="mi">67</span> <span class="n">accept</span>
+
+               <span class="c1"># Open ports for SSH, Nginx &amp; metrics</span>
+               <span class="n">tcp</span> <span class="n">dport</span> <span class="mi">22</span> <span class="n">accept</span>
+               <span class="n">tcp</span> <span class="n">dport</span> <span class="mi">443</span> <span class="n">accept</span>
+               <span class="n">tcp</span> <span class="n">dport</span> <span class="mi">1443</span> <span class="n">accept</span>
+               <span class="n">tcp</span> <span class="n">dport</span> <span class="mi">8444</span> <span class="n">ip</span> <span class="n">saddr</span> <span class="mf">10.6.242.116</span><span class="o">/</span><span class="mi">32</span> <span class="n">accept</span>
+      <span class="p">}</span>
+</pre></div>
+</div>
+<p>Create a shell script to restart Nftables properly:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>&gt;<span class="w"> </span>restart_nftables.sh<span class="w"> </span><span class="s">&lt;&lt;&#39;EOF&#39;</span>
+<span class="s">$#!/bin/bash</span>
+
+<span class="s">set -x</span>
+
+<span class="s">sudo systemctl restart nftables.service</span>
+<span class="s">sudo systemctl restart incus.service</span>
+<span class="s">! incus info monitor || incus restart monitor</span>
+<span class="s">! incus info controller || incus restart controller</span>
+<span class="s">! incus info nginx-web || incus restart nginx-web</span>
+<span class="s">sleep 5</span>
+<span class="s">sudo nft list ruleset</span>
+<span class="s">EOF</span>
+</pre></div>
+</div>
+<p>And run it:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>bash<span class="w"> </span>restart_nftables.sh
+</pre></div>
+</div>
+<p>This is necessary because Nftables rules are coming both from our own config file and Incus.
+Besides proxy devices for port forwarding will create their rules on startup.
+To sum up it should avoid confusion through missing or non-functioning firewall rules.</p>
+</section>
+<section id="prepare-incus-instances">
+<h2><span class="section-number">4.2.2.2. </span>Prepare Incus instances<a class="headerlink" href="#prepare-incus-instances" title="Link to this heading"></a></h2>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>For start this example creates the client and disaster-recovery system inside the Incus host.
+The idea is to first change the scenario to your needs in one virtual environment and then separate those systems when you go productive.
+At that point you would remove those two systems from commands below continously and handle them distinctly.</p>
+</div>
+<p>Having the Incus host in place we can now generate all the instances:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>incus<span class="w"> </span>launch<span class="w"> </span>images:debian/bookworm/cloud<span class="w"> </span>nginx-web<span class="w"> </span>-d<span class="w"> </span>eth0,ipv4.address<span class="o">=</span><span class="m">10</span>.6.242.111
+<span class="gp">$ </span>incus<span class="w"> </span>launch<span class="w"> </span>images:debian/bookworm/cloud<span class="w"> </span>gnuhealth-his<span class="w"> </span>-d<span class="w"> </span>eth0,ipv4.address<span class="o">=</span><span class="m">10</span>.6.242.112
+<span class="gp">$ </span>incus<span class="w"> </span>launch<span class="w"> </span>images:debian/bookworm/cloud<span class="w"> </span>postgresql-db<span class="w"> </span>-d<span class="w"> </span>eth0,ipv4.address<span class="o">=</span><span class="m">10</span>.6.242.113
+<span class="gp">$ </span>incus<span class="w"> </span>launch<span class="w"> </span>images:debian/bookworm/cloud<span class="w"> </span>certificate-authority<span class="w"> </span>-d<span class="w"> </span>eth0,ipv4.address<span class="o">=</span><span class="m">10</span>.6.242.114
+<span class="gp">$ </span>incus<span class="w"> </span>launch<span class="w"> </span>images:debian/bookworm/cloud<span class="w"> </span>backup<span class="w"> </span>-d<span class="w"> </span>eth0,ipv4.address<span class="o">=</span><span class="m">10</span>.6.242.115
+<span class="gp">$ </span>incus<span class="w"> </span>launch<span class="w"> </span>images:debian/bookworm/cloud<span class="w"> </span>monitor<span class="w"> </span>-d<span class="w"> </span>eth0,ipv4.address<span class="o">=</span><span class="m">10</span>.6.242.116
+<span class="gp">$ </span>incus<span class="w"> </span>launch<span class="w"> </span>images:debian/bookworm/cloud<span class="w"> </span>controller<span class="w"> </span>-d<span class="w"> </span>eth0,ipv4.address<span class="o">=</span><span class="m">10</span>.6.242.117
+<span class="gp">$ </span>incus<span class="w"> </span>launch<span class="w"> </span>images:debian/bookworm/cloud<span class="w"> </span>disaster-recovery<span class="w"> </span>-d<span class="w"> </span>eth0,ipv4.address<span class="o">=</span><span class="m">10</span>.6.242.121
+<span class="gp">$ </span>incus<span class="w"> </span>launch<span class="w"> </span>images:debian/bookworm/cloud<span class="w"> </span>client<span class="w"> </span>-d<span class="w"> </span>eth0,ipv4.address<span class="o">=</span><span class="m">10</span>.6.242.131<span class="w"> </span>--vm
+</pre></div>
+</div>
+<p>Cloud images are used because cloud-init provides a user already and works smoother e.g. if setting a disk size such that the size is already allocated when starting the instance.
+Running Ansible will require SSH &amp; Python on the instances. Besides we need a password set for SSH (to set it key based later on) and disable passwordless sudo (to complicate privilege escalation):</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">read</span><span class="w"> </span>-s<span class="w"> </span>-p<span class="w"> </span><span class="s2">&quot;Enter password:&quot;</span><span class="w"> </span>NEW_USER_PW
+<span class="gp">$ </span><span class="k">for</span><span class="w"> </span>instance<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="s2">&quot;nginx-web&quot;</span><span class="w"> </span><span class="s2">&quot;gnuhealth-his&quot;</span><span class="w"> </span><span class="s2">&quot;postgresql-db&quot;</span><span class="w"> </span><span class="s2">&quot;certificate-authority&quot;</span><span class="w"> </span><span class="s2">&quot;backup&quot;</span><span class="w"> </span><span class="s2">&quot;monitor&quot;</span><span class="w"> </span><span class="s2">&quot;controller&quot;</span><span class="w"> </span><span class="s2">&quot;disaster-recovery&quot;</span><span class="w"> </span><span class="s2">&quot;client&quot;</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>incus<span class="w"> </span><span class="nb">exec</span><span class="w"> </span><span class="nv">$instance</span><span class="w"> </span>--<span class="w"> </span>bash<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;apt update &amp;&amp; apt install -y openssh-server python3 &amp;&amp; (echo &#39;debian:</span><span class="si">${</span><span class="nv">NEW_USER_PW</span><span class="si">}</span><span class="s2">&#39; | chpasswd) &amp;&amp; rm /etc/sudoers.d/90-cloud-init-users&quot;</span><span class="p">;</span><span class="w"> </span><span class="k">done</span>
+</pre></div>
+</div>
+<p>Testing the GNU Health client would require a GUI on the client:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>incus<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>client<span class="w"> </span>--<span class="w"> </span>bash<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;apt update &amp;&amp; apt install -y xorg mate-desktop-environment&quot;</span>
+</pre></div>
+</div>
+<p>The monitoring system will need the certificates that we just created for authentication.
+Besides we pass the Incus hostname to the controller for later configuration:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>incus<span class="w"> </span>file<span class="w"> </span>push<span class="w"> </span>metrics.crt<span class="w"> </span>monitor/home/debian/
+<span class="gp">$ </span>incus<span class="w"> </span>file<span class="w"> </span>push<span class="w"> </span>metrics.key<span class="w"> </span>monitor/home/debian/
+<span class="gp">$ </span>incus<span class="w"> </span>file<span class="w"> </span>push<span class="w"> </span>/var/lib/incus/server.crt<span class="w"> </span>monitor/home/debian/
+<span class="gp">$ </span><span class="nb">echo</span><span class="w"> </span><span class="k">$(</span>hostname<span class="k">)</span><span class="w"> </span>&gt;<span class="w"> </span>incus_hostname
+<span class="gp">$ </span>incus<span class="w"> </span>file<span class="w"> </span>push<span class="w"> </span>incus_hostname<span class="w"> </span>controller/home/debian/
+</pre></div>
+</div>
+<p>Finally create snapshots to avoid restarting from scratch if something goes wrong:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="k">for</span><span class="w"> </span>instance<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="s2">&quot;nginx-web&quot;</span><span class="w"> </span><span class="s2">&quot;gnuhealth-his&quot;</span><span class="w"> </span><span class="s2">&quot;postgresql-db&quot;</span><span class="w"> </span><span class="s2">&quot;certificate-authority&quot;</span><span class="w"> </span><span class="s2">&quot;backup&quot;</span><span class="w"> </span><span class="s2">&quot;monitor&quot;</span><span class="w"> </span><span class="s2">&quot;controller&quot;</span><span class="w"> </span><span class="s2">&quot;disaster-recovery&quot;</span><span class="w"> </span><span class="s2">&quot;client&quot;</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>incus<span class="w"> </span>snapshot<span class="w"> </span>create<span class="w"> </span><span class="nv">$instance</span><span class="w"> </span>init<span class="p">;</span><span class="w"> </span><span class="k">done</span>
+</pre></div>
+</div>
+</section>
+<section id="prepare-controller">
+<h2><span class="section-number">4.2.2.3. </span>Prepare controller<a class="headerlink" href="#prepare-controller" title="Link to this heading"></a></h2>
+<p>Now log in to the controller and switch the user:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp"># </span>incus<span class="w"> </span>shell<span class="w"> </span>controller
+<span class="gp">$ </span>su<span class="w"> </span>debian
+</pre></div>
+</div>
+<p>Afterwards set up the <a class="reference external" href="https://docs.gnuhealth.org/ansible/examples/production/small.html#requirements">requirements</a> exactly as described in the previous example.</p>
+<p>Setting up SSH will be similar but not the same as in the previous example:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>tar<span class="w"> </span>-cf<span class="w"> </span>../gnuhealth-ansible_<span class="k">$(</span>cat<span class="w"> </span>VERSION<span class="k">)</span>_<span class="k">$(</span>git<span class="w"> </span>rev-parse<span class="w"> </span>--abbrev-ref<span class="w"> </span>HEAD<span class="k">)</span>_fresh_<span class="k">$(</span>date<span class="w"> </span>+<span class="s2">&quot;%Y-%m-%d&quot;</span><span class="k">)</span>.tar<span class="w"> </span>.
+<span class="gp">$ </span>ansible-playbook<span class="w"> </span>playbooks/ssh.yml<span class="w"> </span>-i<span class="w"> </span>inventories/dev<span class="w"> </span>-e<span class="w"> </span><span class="nv">inventory_hostname</span><span class="o">=</span><span class="s1">&#39;controller.incus&#39;</span><span class="w"> </span>-c<span class="w"> </span><span class="nb">local</span><span class="w"> </span>-e<span class="w"> </span><span class="nv">ssh_key_create</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>-e<span class="w"> </span><span class="nv">ssh_key_user</span><span class="o">=</span><span class="nv">$USER</span><span class="w"> </span>-e<span class="w"> </span><span class="nv">ssh_key_fetch</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>-K
+<span class="gp">$ </span>cp<span class="w"> </span>-r<span class="w"> </span>inventories/test/gnuhealth_prod_ext/*<span class="w"> </span>inventories/prod/
+<span class="gp">$ </span><span class="k">for</span><span class="w"> </span>instance<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="s2">&quot;nginx-web&quot;</span><span class="w"> </span><span class="s2">&quot;gnuhealth-his&quot;</span><span class="w"> </span><span class="s2">&quot;postgresql-db&quot;</span><span class="w"> </span><span class="s2">&quot;certificate-authority&quot;</span><span class="w"> </span><span class="s2">&quot;backup&quot;</span><span class="w"> </span><span class="s2">&quot;monitor&quot;</span><span class="w"> </span><span class="s2">&quot;disaster-recovery&quot;</span><span class="w"> </span><span class="s2">&quot;client&quot;</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>ssh-keyscan<span class="w"> </span>-H<span class="w"> </span><span class="si">${</span><span class="nv">instance</span><span class="si">}</span>.incus<span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>-a<span class="w"> </span>/etc/ssh/ssh_known_hosts<span class="p">;</span><span class="w"> </span><span class="k">done</span>
+<span class="gp">$ </span>ansible<span class="w"> </span>-i<span class="w"> </span>inventories/prod<span class="w"> </span>ssh<span class="w"> </span>-m<span class="w"> </span>ping<span class="w"> </span>-k
+<span class="gp">$ </span>ansible-playbook<span class="w"> </span>playbooks/ssh.yml<span class="w"> </span>-i<span class="w"> </span>inventories/prod<span class="w"> </span>-k<span class="w"> </span>-K
+<span class="gp">$ </span>ansible<span class="w"> </span>-i<span class="w"> </span>inventories/prod<span class="w"> </span>ssh<span class="w"> </span>-m<span class="w"> </span>ping
+<span class="gp">$ </span>cp<span class="w"> </span>inventories/dev/group_vars/ssh/vars.yml<span class="w"> </span>inventories/prod/group_vars/ssh/vars.yml
+</pre></div>
+</div>
+<p>After those steps the controller has a new SSH key pair and trusted the other instances host keys.
+The other instances are configured to trust the controllers SSH key and disable password based authentication.
+In between we test the SSH connection with Ansibles ping module.
+Finally we overwrite <cite>ssh/vars.yml</cite> to avoid having those steps recalled later on from other roles.
+In the beginning we saved an archive of the unmodified version of the repository - later a modified one as well.</p>
+<p>Now set your incus hostname for the Prometheus connection on the monitoring system:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sed<span class="w"> </span>-i<span class="w"> </span><span class="s2">&quot;s?^.*plg_p_incus_servername:.*?plg_p_incus_servername:\ \&quot;`cat /home/debian/incus_hostname`\&quot;?&quot;</span><span class="w"> </span>inventories/prod/group_vars/gnuhealth/vars.yml
+</pre></div>
+</div>
+<p>Besides its actual FQDN hostname has to be set for <code class="docutils literal notranslate"><span class="pre">nginx_rproxy_domain</span></code> in <code class="docutils literal notranslate"><span class="pre">inventories/prod/group_vars/gnuhealth/vars.yml</span></code>.
+It will be used for the certificate and has to match the way the client will access it later on.
+In case you are still testing all on one Incus host you can leave its default value but have to apply a tweak to the client such that it can use it for connecting (on <code class="docutils literal notranslate"><span class="pre">incus-host</span></code>, not <code class="docutils literal notranslate"><span class="pre">controller</span></code>):</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>incus<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>client<span class="w"> </span>--<span class="w"> </span>bash<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;echo &#39;10.6.242.1 incus-host.example&#39; &gt;&gt; /etc/hosts&quot;</span>
+</pre></div>
+</div>
+<p>The monitoring system is meant to sent email alerts using SMTP.
+Get a dummy email address only for this prupose and enter its smtp connection and the email address itself for <code class="docutils literal notranslate"><span class="pre">plg_g_smtp_host</span></code> and <code class="docutils literal notranslate"><span class="pre">plg_g_smtp_user</span></code> in <code class="docutils literal notranslate"><span class="pre">inventories/prod/group_vars/gnuhealth/vars.yml</span></code>.
+Besides set its password for <code class="docutils literal notranslate"><span class="pre">vault_plg_g_stmp_pw</span></code> in <code class="docutils literal notranslate"><span class="pre">inventories/prod/group_vars/gnuhealth/vault.yml</span></code> and roll and store passwords for all other variables in that file - those will be set in the playbook execution.</p>
+<p>Finally encrypt the passwords:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ansible-vault<span class="w"> </span>encrypt<span class="w"> </span>inventories/prod/group_vars/gnuhealth/vault.yml
+</pre></div>
+</div>
+<p>Having the configuration in place let’s make more snapshots before executing playbooks (on <code class="docutils literal notranslate"><span class="pre">incus-host</span></code>, not <code class="docutils literal notranslate"><span class="pre">controller</span></code>):</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="k">for</span><span class="w"> </span>instance<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="s2">&quot;nginx-web&quot;</span><span class="w"> </span><span class="s2">&quot;gnuhealth-his&quot;</span><span class="w"> </span><span class="s2">&quot;postgresql-db&quot;</span><span class="w"> </span><span class="s2">&quot;certificate-authority&quot;</span><span class="w"> </span><span class="s2">&quot;backup&quot;</span><span class="w"> </span><span class="s2">&quot;monitor&quot;</span><span class="w"> </span><span class="s2">&quot;controller&quot;</span><span class="w"> </span><span class="s2">&quot;disaster-recovery&quot;</span><span class="w"> </span><span class="s2">&quot;client&quot;</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>incus<span class="w"> </span>snapshot<span class="w"> </span>create<span class="w"> </span><span class="nv">$instance</span><span class="w"> </span>b4exe<span class="p">;</span><span class="w"> </span><span class="k">done</span>
+</pre></div>
+</div>
+</section>
+<section id="run-playbooks">
+<h2><span class="section-number">4.2.2.4. </span>Run playbooks<a class="headerlink" href="#run-playbooks" title="Link to this heading"></a></h2>
+<p>Now run the playbooks to set up the desired system:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ansible-playbook<span class="w"> </span>playbooks/gnuhealth.yml<span class="w"> </span>-i<span class="w"> </span>inventories/prod<span class="w"> </span>-K<span class="w"> </span>--ask-vault-pass
+<span class="gp">$ </span>ansible-playbook<span class="w"> </span>playbooks/desktop.yml<span class="w"> </span>-i<span class="w"> </span>inventories/prod<span class="w"> </span>-K<span class="w"> </span>--ask-vault-pass
+</pre></div>
+</div>
+<p>If everything run successfully create another archive of your modified state of the git repository:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>tar<span class="w"> </span>-cf<span class="w"> </span>../gnuhealth-ansible_<span class="k">$(</span>cat<span class="w"> </span>VERSION<span class="k">)</span>_<span class="k">$(</span>git<span class="w"> </span>rev-parse<span class="w"> </span>--abbrev-ref<span class="w"> </span>HEAD<span class="k">)</span>_configured_<span class="k">$(</span>date<span class="w"> </span>+<span class="s2">&quot;%Y-%m-%d&quot;</span><span class="k">)</span>.tar<span class="w"> </span>.
+</pre></div>
+</div>
+<p>The Incus host has to forward requests to the internal machines for:</p>
+<ul class="simple">
+<li><p>Nginx on port 443 for the GNU Health server</p></li>
+<li><p>Nginx on port 1443 for Grafana dashboard</p></li>
+<li><p>Controller on port 22 if direct SSH access is desired</p></li>
+</ul>
+<p>Besides it’s sending Loki requests to itself and just forwards them into the monitoring machines port 3100.
+Note that this port was not opened in Nftables for purpose and should NOT be exposed to the public!
+Those port forwards can be realized with proxies (on <code class="docutils literal notranslate"><span class="pre">incus-host</span></code>, not <code class="docutils literal notranslate"><span class="pre">controller</span></code>):</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>incus<span class="w"> </span>config<span class="w"> </span>device<span class="w"> </span>add<span class="w"> </span>nginx-web<span class="w"> </span>port443<span class="w"> </span>proxy<span class="w"> </span><span class="nv">listen</span><span class="o">=</span>tcp:0.0.0.0:443<span class="w"> </span><span class="nv">connect</span><span class="o">=</span>tcp:127.0.0.1:443
+<span class="gp">$ </span>incus<span class="w"> </span>config<span class="w"> </span>device<span class="w"> </span>add<span class="w"> </span>nginx-web<span class="w"> </span>port1443<span class="w"> </span>proxy<span class="w"> </span><span class="nv">listen</span><span class="o">=</span>tcp:0.0.0.0:1443<span class="w"> </span><span class="nv">connect</span><span class="o">=</span>tcp:127.0.0.1:1443
+<span class="gp">$ </span>incus<span class="w"> </span>config<span class="w"> </span>device<span class="w"> </span>add<span class="w"> </span>controller<span class="w"> </span>port22<span class="w"> </span>proxy<span class="w"> </span><span class="nv">listen</span><span class="o">=</span>tcp:0.0.0.0:2222<span class="w"> </span><span class="nv">connect</span><span class="o">=</span>tcp:127.0.0.1:22
+<span class="gp">$ </span>incus<span class="w"> </span>config<span class="w"> </span>device<span class="w"> </span>add<span class="w"> </span>monitor<span class="w"> </span>port3100<span class="w"> </span>proxy<span class="w"> </span><span class="nv">listen</span><span class="o">=</span>tcp:0.0.0.0:3100<span class="w"> </span><span class="nv">connect</span><span class="o">=</span>tcp:127.0.0.1:3100
+</pre></div>
+</div>
+<p>Finally make snapshots again (still <code class="docutils literal notranslate"><span class="pre">incus-host</span></code>):</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="k">for</span><span class="w"> </span>instance<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="s2">&quot;nginx-web&quot;</span><span class="w"> </span><span class="s2">&quot;gnuhealth-his&quot;</span><span class="w"> </span><span class="s2">&quot;postgresql-db&quot;</span><span class="w"> </span><span class="s2">&quot;certificate-authority&quot;</span><span class="w"> </span><span class="s2">&quot;backup&quot;</span><span class="w"> </span><span class="s2">&quot;monitor&quot;</span><span class="w"> </span><span class="s2">&quot;controller&quot;</span><span class="w"> </span><span class="s2">&quot;disaster-recovery&quot;</span><span class="w"> </span><span class="s2">&quot;client&quot;</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>incus<span class="w"> </span>snapshot<span class="w"> </span>create<span class="w"> </span><span class="nv">$instance</span><span class="w"> </span>afexe<span class="p">;</span><span class="w"> </span><span class="k">done</span>
+</pre></div>
+</div>
+</section>
+<section id="check-the-new-system">
+<h2><span class="section-number">4.2.2.5. </span>Check the new system<a class="headerlink" href="#check-the-new-system" title="Link to this heading"></a></h2>
+<p>Verify you can connect using the GNU Health client and do your individual customizing.</p>
+<p>You might counter check firewall cases as in the previous example and should furthermore think of specific needs and tests.</p>
+<p>If you are stil testing the scenario on one Incus host but can not run a GUI on your client you can also test connectivity non-interactively without a GUI:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>incus<span class="w"> </span>shell<span class="w"> </span>client
+<span class="gp"># </span><span class="nb">source</span><span class="w"> </span>/opt/gnuhealth/his-client/venv/bin/activate
+<span class="gp"># </span>pip<span class="w"> </span>install<span class="w"> </span>proteus
+<span class="gp"># </span>cat<span class="w"> </span>&gt;<span class="w"> </span>test.py<span class="w"> </span>&lt;&lt;<span class="s1">&#39;EOF&#39;</span>
+<span class="go">import sys</span>
+<span class="go">from proteus import config</span>
+<span class="go">from getpass import getpass</span>
+<span class="go">password = getpass()</span>
+<span class="go">print(&#39;Connecting to the server using HTTPS...&#39;)</span>
+<span class="go">conf = config.set_xmlrpc(&quot;https://admin:{pw}@{host}/health/&quot;.format(pw = password, host = sys.argv[1]))</span>
+<span class="go">print(&#39;Success&#39;)</span>
+<span class="go">EOF</span>
+<span class="gp"># </span>python3<span class="w"> </span>test.py<span class="w"> </span>incus-host.example
+</pre></div>
+</div>
+<p>The prompt asks for the password that you set as <code class="docutils literal notranslate"><span class="pre">vault_tryton_pw</span></code> in <code class="docutils literal notranslate"><span class="pre">inventories/prod/group_vars/gnuhealth/vault.yml</span></code>.</p>
+</section>
+<section id="explore-the-monitoring-system">
+<h2><span class="section-number">4.2.2.6. </span>Explore the monitoring system<a class="headerlink" href="#explore-the-monitoring-system" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">monitor</span></code> instance contains a Prometheus-Loki-Grafana stack.
+Its components roughly have the following objectives:</p>
+<ul class="simple">
+<li><p><strong>Prometheus</strong>: Aggregate metrics (pull)</p></li>
+<li><p><strong>Loki</strong>: Aggregate logs (push)</p></li>
+<li><p><strong>Grafana</strong>: Visualize collected metrics &amp; logs</p></li>
+</ul>
+<p>The counterpart is Grafana Alloy as agent on the instances to monitor.
+Besides Incus provides easy integration inherently.</p>
+<p>You can access Grafana from a browser by navigating to <a class="reference external" href="https://incus-host.example:1443">https://incus-host.example:1443</a>.</p>
+<p>There are public dashboards that you can import for visualization:</p>
+<ul class="simple">
+<li><p>Follow <a class="reference external" href="https://linuxcontainers.org/incus/docs/main/metrics/#set-up-a-grafana-dashboard">this steps</a> to set up a dashboard for the Incus host - also showing metrics for the instances.
+Default values <a class="reference external" href="http://localhost:9090">http://localhost:9090</a> for Prometheus and <a class="reference external" href="http://localhost:3100/">http://localhost:3100/</a> for Loki can be kept as they are on the same system as Grafana.</p></li>
+<li><p>Import a <cite>Linux Host Metrics</cite> dashboard having the ID <code class="docutils literal notranslate"><span class="pre">10180</span></code> to see metrics for single instances independent from Incus</p></li>
+</ul>
+<p>If you want email notifications you need a contact point: Go to Alerting -&gt; Contact Point -&gt; Create. Then set name &amp; address, hit <cite>Test</cite> and save.</p>
+<p>Alert rules can directly be created from values in dashboards.
+For example through <code class="docutils literal notranslate"><span class="pre">Dashboards</span> <span class="pre">-&gt;</span> <span class="pre">Linux</span> <span class="pre">Host</span> <span class="pre">Metrics</span> <span class="pre">-&gt;</span> <span class="pre">Host</span> <span class="pre">postgresql-db</span> <span class="pre">-&gt;</span> <span class="pre">Disk</span> <span class="pre">Free</span> <span class="pre">(Total)</span> <span class="pre">-&gt;</span> <span class="pre">Menu:More:New</span> <span class="pre">alert</span> <span class="pre">rule</span></code>:</p>
+<ul class="simple">
+<li><p>Threshold : Something above the value you saw to test alert</p></li>
+<li><p>Folder: test</p></li>
+<li><p>Evaluation group: 1min-group</p></li>
+<li><p>Contact Point: The one you just created</p></li>
+<li><p>Summary: Disk space threshold exceeded</p></li>
+<li><p>Save rule and exit</p></li>
+<li><p>Get an email after a minute, change threshold to desired threshold for alert</p></li>
+</ul>
+</section>
+<section id="disaster-recovery">
+<h2><span class="section-number">4.2.2.7. </span>Disaster Recovery<a class="headerlink" href="#disaster-recovery" title="Link to this heading"></a></h2>
+<section id="prepare">
+<h3><span class="section-number">4.2.2.7.1. </span>Prepare<a class="headerlink" href="#prepare" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>The PostgreSQL database cluster on <code class="docutils literal notranslate"><span class="pre">postgresql-his</span></code> already produced data on <code class="docutils literal notranslate"><span class="pre">backup</span></code> and the controller already has Ansible related data.
+However we need to generate data on <code class="docutils literal notranslate"><span class="pre">backup</span></code> coming from <code class="docutils literal notranslate"><span class="pre">gnuhealth-his</span></code>.
+To do so you can ideally generate PDFs inside the GNU Health client or just create a test file (from the Incus host):</p></li>
+</ul>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>incus<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>gnuhealth-his<span class="w"> </span>--<span class="w"> </span>bash<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;echo &#39;test&#39; &gt; /opt/gnuhealth/his/data/attach/test&quot;</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Set restic passwords in <code class="docutils literal notranslate"><span class="pre">inventories/prod/group_vars/disaster_recovery.yml</span></code>, store them e.g. in a password manager outside the Incus host and encrypt them afterwards:</p></li>
+</ul>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ansible-vault<span class="w"> </span>encrypt<span class="w"> </span>inventories/prod/group_vars/disaster_recovery.yml
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Generate a SSH key pair on your <code class="docutils literal notranslate"><span class="pre">admin</span></code> system or anywhere outside the Incus host.
+Set the public SSH key as string in <code class="docutils literal notranslate"><span class="pre">inventories/prod/host_vars/disaster-recovery.yml</span></code> for <code class="docutils literal notranslate"><span class="pre">dr_server_recovery_key</span></code>.
+Those key pair and passwords are critical to actually be able to recover from <code class="docutils literal notranslate"><span class="pre">disaster-recovery</span></code>.
+The password protecting the SSH private key and a potential sudo password needed after connecting to it might be critical as well.</p></li>
+<li><p>Run the playbook disaster-recovery:</p></li>
+</ul>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ansible-playbook<span class="w"> </span>playbooks/disaster-recovery.yml<span class="w"> </span>-i<span class="w"> </span>inventories/prod/<span class="w"> </span>-e<span class="w"> </span><span class="nv">dr_ssh</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>-e<span class="w"> </span><span class="nv">dr_setup</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>-K<span class="w"> </span>--ask-vault-pass
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Generate snapshots again from your Incus host:</p></li>
+</ul>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="k">for</span><span class="w"> </span>instance<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="s2">&quot;nginx-web&quot;</span><span class="w"> </span><span class="s2">&quot;gnuhealth-his&quot;</span><span class="w"> </span><span class="s2">&quot;postgresql-db&quot;</span><span class="w"> </span><span class="s2">&quot;certificate-authority&quot;</span><span class="w"> </span><span class="s2">&quot;backup&quot;</span><span class="w"> </span><span class="s2">&quot;monitor&quot;</span><span class="w"> </span><span class="s2">&quot;controller&quot;</span><span class="w"> </span><span class="s2">&quot;disaster-recovery&quot;</span><span class="w"> </span><span class="s2">&quot;client&quot;</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>incus<span class="w"> </span>snapshot<span class="w"> </span>create<span class="w"> </span><span class="nv">$instance</span><span class="w"> </span>dr<span class="p">;</span><span class="w"> </span><span class="k">done</span>
+</pre></div>
+</div>
+</section>
+<section id="recover">
+<h3><span class="section-number">4.2.2.7.2. </span>Recover<a class="headerlink" href="#recover" title="Link to this heading"></a></h3>
+<p>The recovery process should only need your <code class="docutils literal notranslate"><span class="pre">disaster-recovery</span></code> system, the SSH key pair, the password of its secret key &amp; restic passwords from the previous step <code class="docutils literal notranslate"><span class="pre">Prepare</span></code> and probably a sudo password.
+It should be tested in the beginning and continuously for your specific setup.</p>
+<p>In order to test recovery you could use another Incus host, another project and network, move old instances or just delete old instances.
+It would not be sufficient to restore from snapshots because in a real scenario we would have new host keys and SSH client keys.
+Here we will just delete the instances.
+If moving them on the same host to keep them you have to change their IP addresses, restart them and then move (rename) them because otherwise you can not overtake their IP addresses.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="k">for</span><span class="w"> </span>instance<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="s2">&quot;nginx-web&quot;</span><span class="w"> </span><span class="s2">&quot;gnuhealth-his&quot;</span><span class="w"> </span><span class="s2">&quot;postgresql-db&quot;</span><span class="w"> </span><span class="s2">&quot;certificate-authority&quot;</span><span class="w"> </span><span class="s2">&quot;backup&quot;</span><span class="w"> </span><span class="s2">&quot;monitor&quot;</span><span class="w"> </span><span class="s2">&quot;controller&quot;</span><span class="w"> </span><span class="s2">&quot;client&quot;</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>incus<span class="w"> </span>delete<span class="w"> </span>-f<span class="w"> </span><span class="nv">$instance</span><span class="p">;</span><span class="w"> </span><span class="k">done</span>
+</pre></div>
+</div>
+<p>Next repeat all steps from <code class="docutils literal notranslate"><span class="pre">Prepare</span> <span class="pre">Incus</span> <span class="pre">instances</span></code> and <code class="docutils literal notranslate"><span class="pre">Prepare</span> <span class="pre">controller</span></code> but remove <code class="docutils literal notranslate"><span class="pre">disaster-recovery</span></code> from for loops if still testing on one Incus host.
+Regarding <code class="docutils literal notranslate"><span class="pre">Setting</span> <span class="pre">up</span> <span class="pre">SSH</span></code> while preparing the controller there is one addition:</p>
+<p>After running the SSH playbook the first time you have your new public SSH key in <code class="docutils literal notranslate"><span class="pre">fetch/controller.incus.pub</span></code> (<cite>ansible-playbook playbooks/ssh.yml -i inventories/dev -e inventory_hostname=’controller.incus’ -c local -e ssh_key_create=1 -e ssh_key_user=$USER -e ssh_key_fetch=1 -K</cite>).</p>
+<p>Use your <code class="docutils literal notranslate"><span class="pre">admin</span></code> system to connect to <code class="docutils literal notranslate"><span class="pre">disaster-recovery</span></code> and put this public key in <cite>/home/debian/.ssh/authorized_keys</cite> (as string).
+This has to be done before testing SSH connectiviy (<cite>ansible -i inventories/prod ssh -m ping -k</cite>).</p>
+<p>Afterwards do not run <code class="docutils literal notranslate"><span class="pre">gnuhealth.yml</span></code> but prepare <code class="docutils literal notranslate"><span class="pre">disaster-recovery.yml</span></code>:</p>
+<ul class="simple">
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">dr_server_recovery_key</span></code> in <code class="docutils literal notranslate"><span class="pre">inventories/prod/host_vars/disaster-recovery.yml</span></code> again</p></li>
+<li><p>Set passwords in <code class="docutils literal notranslate"><span class="pre">inventories/prod/group_vars/disaster_recovery.yml</span></code> again</p></li>
+<li><p>Encrypt them and run the playbook for recovery:</p></li>
+</ul>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ansible-vault<span class="w"> </span>encrypt<span class="w"> </span>inventories/prod/group_vars/disaster_recovery.yml
+<span class="gp">$ </span>ansible-playbook<span class="w"> </span>playbooks/disaster-recovery.yml<span class="w"> </span>-i<span class="w"> </span>inventories/prod/<span class="w"> </span>-e<span class="w"> </span><span class="nv">dr_ssh</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>-e<span class="w"> </span><span class="nv">dr_recover</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>-K<span class="w"> </span>--ask-vault-pass
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>The roles do not overwrite data in possibly not empty directories. Thus we have to move restored data ourself:</p></li>
+</ul>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>incus<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>backup<span class="w"> </span>--<span class="w"> </span>bash<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;mv /var/lib/barman-restore/gnuhealth-psql /var/lib/barman/gnuhealth-psql&quot;</span>
+<span class="gp">$ </span>incus<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>backup<span class="w"> </span>--<span class="w"> </span>bash<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;rmdir /opt/gnuhealthbak/restic-repo &amp;&amp; mv /opt/gnuhealthbak/restic-repo-restore /opt/gnuhealthbak/restic-repo&quot;</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Regarding the controller we want to use the old configuration but the new SSH keys. So we put those together:</p></li>
+</ul>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>rm<span class="w"> </span>-r<span class="w"> </span>/opt/ansible-restore/gnuhealth-ansible/fetch/*
+<span class="gp">$ </span>cp<span class="w"> </span>-r<span class="w"> </span>/opt/ansible/gnuhealth-ansible/fetch/*<span class="w"> </span>/opt/ansible-restore/gnuhealth-ansible/fetch/
+<span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>/opt/ansible-restore/gnuhealth-ansible
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Next we run the <code class="docutils literal notranslate"><span class="pre">gnuhealth.yml</span></code> playbook to recreate the structure we had.
+The <code class="docutils literal notranslate"><span class="pre">postgresql</span></code> role can not recreate the structure yet without creating a new cluster because it relies on config files being created and asking the running service for paths.
+Passing the flag <cite>gh_restore</cite> prevents the <code class="docutils literal notranslate"><span class="pre">gnuhealth</span></code> role from running database related tasks.
+The control boolean <cite>backup</cite> is set to false because we do not newly set up the backup system but recover it.
+But we set <cite>gh_ssh_key</cite> and <cite>psql_barman</cite> to true to get new SSH keys (by default they overtake the <cite>backup</cite> boolean or fall back to false).</p></li>
+</ul>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ansible-playbook<span class="w"> </span>playbooks/gnuhealth.yml<span class="w"> </span>-i<span class="w"> </span>inventories/prod<span class="w"> </span>-e<span class="w"> </span><span class="nv">gh_restore</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>-e<span class="w"> </span><span class="nv">backup</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="w"> </span>-e<span class="w"> </span><span class="nv">gh_ssh_key</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>-e<span class="w"> </span><span class="nv">psql_barman</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>-K<span class="w"> </span>--ask-vault-pass
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Now we can delete the previous temporary cluster and restore from the backup system.
+We skip the <code class="docutils literal notranslate"><span class="pre">postgresql</span></code> role because it would restart the service we just stopped and the <cite>gnuhealth</cite> role just to not wait for its execution time.</p></li>
+</ul>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>incus<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>postgresql-db<span class="w"> </span>--<span class="w"> </span>bash<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;sudo systemctl stop postgresql &amp;&amp; sleep 10 &amp;&amp; sudo find /opt/gnuhealth/postgresql/15/main/ -mindepth 1 -delete&quot;</span>
+<span class="gp">$ </span>ansible-playbook<span class="w"> </span>playbooks/gnuhealth.yml<span class="w"> </span>-i<span class="w"> </span>inventories/prod/<span class="w"> </span>-e<span class="w"> </span><span class="nv">brm_restore</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>-e<span class="w"> </span><span class="nv">rstc_client_restore</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>-e<span class="w"> </span><span class="nv">postgresql</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="w"> </span>-e<span class="w"> </span><span class="nv">application</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="w"> </span>-K<span class="w"> </span>--ask-vault-pass
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Finally make a complete clean run of the playbooks:</p></li>
+</ul>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ansible-playbook<span class="w"> </span>playbooks/gnuhealth.yml<span class="w"> </span>-i<span class="w"> </span>inventories/prod<span class="w"> </span>-K<span class="w"> </span>--ask-vault-pass
+<span class="gp">$ </span>ansible-playbook<span class="w"> </span>playbooks/desktop.yml<span class="w"> </span>-i<span class="w"> </span>inventories/prod<span class="w"> </span>-K<span class="w"> </span>--ask-vault-pass
+</pre></div>
+</div>
+<p>And verify everything is working fine again!</p>
+</section>
+</section>
+<section id="limitations">
+<h2><span class="section-number">4.2.2.8. </span>Limitations<a class="headerlink" href="#limitations" title="Link to this heading"></a></h2>
+<ul>
+<li><p>The environment of the client and disaster-recovery system will vary between different settings and it is out of the scope of this example to provide instructions how to ensure network connectivity for any given scenario.</p></li>
+<li><p>For high availability you would want redundancy:</p>
+<blockquote>
+<div><ul>
+<li><p>Consider duplicating the <code class="docutils literal notranslate"><span class="pre">nginx-web</span></code>, <code class="docutils literal notranslate"><span class="pre">gnuhealth-his</span></code> and <code class="docutils literal notranslate"><span class="pre">postgresql-db</span></code> instances for redundant software.</p>
+<p>See <a class="reference external" href="https://linuxcontainers.org/incus/docs/main/howto/network_load_balancers/">Incus load balancers</a>, <a class="reference external" href="https://nginx.org/en/docs/http/load_balancing.html">Nginx load balancers</a> and <a class="reference external" href="https://www.pgpool.net/docs/latest/en/html/intro-whatis.html">Pgpool-II</a> for failover/load balancing and <a class="reference external" href="https://www.postgresql.org/docs/current/high-availability.html">PostgreSQL high availability</a> for data consitency if you need starting points. Note that attachments are stored on <cite>gnuhealth-his</cite> and would have to be kept consitent as well.</p>
+</li>
+<li><p>Consider setting up an <a class="reference external" href="https://linuxcontainers.org/incus/docs/main/clustering/">Incus cluster</a> for redundant hardware. Make yourself familiar with different <a class="reference external" href="https://linuxcontainers.org/incus/docs/main/storage/">Incus storage</a> options.</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>Regarding the monitoring system it is (Incus host) internal yet and not part of a backup / disaster recovery system yet:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>If it should be extended for systems outside the Incus host you would need to add authentication to the communication between the Grafana Alloy agent and Prometheus/Loki, change HTTP to HTTPS thus also provide certificates and ensure network connectivity and firewall rules are in place</p></li>
+<li><p>If its data is critical - and e.g. has legal value - consider integrating PostgreSQL and the backup / disaster recovery system</p></li>
+<li><p>You might want an external solution to perform health checks on the monitoring system if you rely on its alerts because a silent outage would be problematic</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>Apart from the monitoring system not being part of the disaster recovery system you might also want to add your CA to it.
+Besides the firewall rules are only blocking non-SSH ports but not restricting IP addresses.
+You might want to restrict it to your Incus host and <code class="docutils literal notranslate"><span class="pre">admin</span></code> system. But make sure your admin has a static IP address or subnet or in other words be very sure not to lock yourself out.
+If you have physical access to it you might also prefer to not allow any IP address apart from the ones sending files.
+The whole recovery process could have less commands and simpler automation if the roles would support overwriting or deleting data.
+But it was prioritized to not risk undesired data loss.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="small.html" class="btn btn-neutral float-left" title="4.2.1. Low budget" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="community_server.html" class="btn btn-neutral float-right" title="4.2.3. Community Server" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Leibniz University Hannover, Gerald Wiese.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,15 @@
+.. SPDX-FileCopyrightText: 2023 Gerald Wiese
+..
+.. SPDX-License-Identifier: GPL-3.0-or-later
+
+disaster-recovery
+=================
+
+This playbook can be used to set up or perform disaster recovery.
+
+Restic is used for backups via SSH (see roles chapter).
+
+It is only used in ``Examples -> Production -> Extended`` yet.
+
+There are example scenarios in the corresponding ``inventory/prod/gnuhealth_prod_ext``.
+Those can also be used as inspiration for other scenarios - roughly it is just using the ``restic`` and ``ssh`` roles plus optionally ``nftables`` rules.

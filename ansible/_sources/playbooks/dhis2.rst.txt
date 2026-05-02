@@ -1,0 +1,10 @@
+.. SPDX-FileCopyrightText: 2024 Adrian Thiele
+..
+.. SPDX-License-Identifier: GPL-3.0-or-later
+
+dhis2
+========
+
+This playbook installs and sets up DHIS2, Nginx and PostgreSQL all on a single machine, with Nginx acting as a reverse proxy for DHIS2.
+
+Check the DHIS2 role for specific information.

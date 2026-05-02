@@ -1,0 +1,10 @@
+.. SPDX-FileCopyrightText: 2024 Gerald Wiese
+..
+.. SPDX-License-Identifier: GPL-3.0-or-later
+
+Changelog
+=========
+
+See Codeberg repository:
+
+https://codeberg.org/gnuhealth/ansible/src/branch/main/CHANGELOG

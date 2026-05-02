@@ -1,0 +1,14 @@
+.. SPDX-FileCopyrightText: 2023 Gerald Wiese
+..
+.. SPDX-License-Identifier: GPL-3.0-or-later
+
+community-server
+================
+
+Similar to the playbook ``all_minimal.yml`` this playbook installs all services.
+
+However this playbook distributes them on different systems.
+
+There is a dedicated inventory in ``inventories/test/community_server``.
+
+See chapter ``Examples -> Production -> Community Server`` for details.

@@ -1,0 +1,208 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3.2. barman &mdash; GNU Health - Ansible Deployment  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinxcontrib-images/LightBox2/lightbox2/dist/css/lightbox.min.css?v=6e7d0de0" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinxcontrib-images/LightBox2/lightbox2-customize/pointer.css?v=c97663ff" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=09d30430" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/sphinxcontrib-images/LightBox2/lightbox2/dist/js/lightbox-plus-jquery.min.js?v=f0ca4bb6"></script>
+      <script src="../_static/sphinxcontrib-images/LightBox2/lightbox2-customize/jquery-noconflict.js?v=12818e64"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="3.3. certificate" href="certificate.html" />
+    <link rel="prev" title="3.1. alloy" href="alloy.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            GNU Health - Ansible Deployment
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">1. Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../playbooks/index.html">2. Playbooks</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">3. Roles</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="alloy.html">3.1. alloy</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">3.2. barman</a></li>
+<li class="toctree-l2"><a class="reference internal" href="certificate.html">3.3. certificate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check.html">3.4. check</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dhis2.html">3.5. dhis2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fail2ban.html">3.6. fail2ban</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gnuhealth.html">3.7. gnuhealth</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gnuhealth-client.html">3.8. gnuhealth-client</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gpg.html">3.9. gpg</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gunicorn.html">3.10. gunicorn</a></li>
+<li class="toctree-l2"><a class="reference internal" href="locale.html">3.11. locale</a></li>
+<li class="toctree-l2"><a class="reference internal" href="logwatch.html">3.12. logwatch</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mygnuhealth.html">3.13. mygnuhealth</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nftables.html">3.14. nftables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nginx.html">3.15. nginx</a></li>
+<li class="toctree-l2"><a class="reference internal" href="orthanc.html">3.16. orthanc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plg.html">3.17. plg</a></li>
+<li class="toctree-l2"><a class="reference internal" href="postfix.html">3.18. postfix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="postgresql.html">3.19. postgresql</a></li>
+<li class="toctree-l2"><a class="reference internal" href="restic.html">3.20. restic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ssh.html">3.21. ssh</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ssmtp.html">3.22. ssmtp</a></li>
+<li class="toctree-l2"><a class="reference internal" href="systemd-alert.html">3.23. systemd-alert</a></li>
+<li class="toctree-l2"><a class="reference internal" href="test-server.html">3.24. test-server</a></li>
+<li class="toctree-l2"><a class="reference internal" href="thalamus.html">3.25. thalamus</a></li>
+<li class="toctree-l2"><a class="reference internal" href="timezone.html">3.26. timezone</a></li>
+<li class="toctree-l2"><a class="reference internal" href="unattended-upgrades.html">3.27. unattended-upgrades</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/index.html">4. Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../security_and_sysadmin/index.html">5. Security &amp; System Administration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../project/index.html">6. Project Information</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">GNU Health - Ansible Deployment</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html"><span class="section-number">3. </span>Roles</a></li>
+      <li class="breadcrumb-item active"><span class="section-number">3.2. </span>barman</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/roles/barman.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="barman">
+<h1><span class="section-number">3.2. </span>barman<a class="headerlink" href="#barman" title="Link to this heading"></a></h1>
+<p>This role installs and configures Barman:</p>
+<p>“Barman (Backup and Recovery Manager) is an open-source administration tool for disaster recovery of PostgreSQL servers written in Python. It allows your organisation to perform remote backups of multiple servers in business critical environments to reduce risk and help DBAs during the recovery phase.</p>
+<p>Barman is distributed under GNU GPL 3 and maintained by EnterpriseDB, a platinum sponsor of the PostgreSQL project.”</p>
+<p><a class="reference external" href="https://docs.pgbarman.org">https://docs.pgbarman.org</a></p>
+<p>Here the scenario 1b from a <a class="reference external" href="https://docs.pgbarman.org/release/3.11.0/#two-typical-scenarios-for-backups">previous documentation version</a> was overtaken with streaming backup and WAL archiving.</p>
+<figure class="align-default" id="id1">
+<img alt="../_images/barman-architecture-scenario1b.png" src="../_images/barman-architecture-scenario1b.png" />
+<figcaption>
+<p><span class="caption-text">Scenario 1b from <a class="reference external" href="https://docs.pgbarman.org/release/3.11.0/#two-typical-scenarios-for-backups">Barman docs</a> with PostgreSQL and fallback SSH connection</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>While current Barman docs state that having PostgreSQL and SSH connections shipping backups is not necessary we still kept the solution because we still have backups if one of those connections fails.</p>
+<p>If <cite>psql_barman_sync</cite> is set to true in addition this should enable to achieve a Recovery Point Objective (RPO) of zero - according to the documentation linked above.</p>
+<p>Note that this is only implemented to work on distinct systems as your backup system should be a separate system anyway, especially when disaster scenarios are meant to be covered.</p>
+<p>As stated in the documentation Barman does not implement partial point in time recovery yet. The default values set the full point in time recovery to 1 month, create base backups every month and keep at least 3 base backups. That way you have partial point in time recovery but if manual base backups are taken it is broken and only have at least 1 month again. Anyway this solution does not obsolete archiving or high availability. It mainly offers a high standard for backups and restore.</p>
+<p>The restore does only work on empty directories as this is not intended to overwrite any data that might not be saved.</p>
+<p>The following variables can be configured:</p>
+<ul class="simple">
+<li><p><strong>Parameters</strong>:</p>
+<ul>
+<li><p>brm_psql_host: The domain name of the PostgreSQL server. Used for PostgreSQL streaming and SSH connectivity between the servers and restore command.</p></li>
+<li><p>brm_psql_super_user: The PostgreSQL super user that is used by Barman for administrative tasks.</p></li>
+<li><p>brm_psql_replication_user: The PostgreSQL replication user that is used by Barman for continuous streaming.</p></li>
+<li><p>brm_psql_super_pw: The password of the super user</p></li>
+<li><p>brm_psql_replication_pw: The password of the replication user</p></li>
+<li><p>brm_psql_config_name: The config name that is used by Barman to identify the backup scenario</p></li>
+<li><p>brm_retention_window: Time span to keep the WAL files</p></li>
+<li><p>brm_min_backups: Minimum number of base backups to keep. This prevents backup deletion also for manual commands.</p></li>
+<li><p>brm_max_backup_age: Maximum age of the last base backup</p></li>
+<li><p>brm_cron_base_backup: Whether base backups are run by Cron</p></li>
+<li><p>brm_cron_base_backup_period: Period for making base backups</p></li>
+<li><p>brm_cron_job: Command to execute as Barmans Cron job</p></li>
+<li><p>brm_trust_ssh_key: Dictionary where the <cite>key</cite> specifies a path with a SSH key that should be trusted for the <cite>user</cite></p></li>
+<li><p>brm_ssh_port: SSH port of Barman</p></li>
+<li><p>brm_ssh_port_psql: SSH port of <cite>brm_psql_host</cite></p></li>
+<li><p>brm_restore: Perform restore if true</p></li>
+<li><p>brm_restore_handle_service: Stop PostgreSQL service before and start it after restore</p></li>
+<li><p>brm_restore_psql_dir: Path of directory to restore the cluster into</p></li>
+<li><p>brm_restore_cmd: Restore command containing hostname, port, point of time, etc.</p></li>
+</ul>
+</li>
+<li><p><strong>Defaults</strong>:</p>
+<ul>
+<li><p>brm_install_only: This controls if only the package is installed or configuration steps are executed as well. This is used because some configuration steps need SSH connectivity but the steps for SSH connectivity need the <cite>barman</cite> user created by the barman package.</p></li>
+<li><p>brm_host: Hostname of barman for restore purpose, taken from inventory by default</p></li>
+</ul>
+</li>
+<li><p><strong>Variables</strong>:</p>
+<ul>
+<li><p>brm_packages: The packages to be installed system wide needed by the role</p></li>
+<li><p>brm_package_names: Used by the variable <cite>brm_packages</cite> when opearting systems have different package names</p></li>
+<li><p>brm_conf_dir: Directory for config files</p></li>
+<li><p>brm_home: Home directory of barman user e.g. for SSH</p></li>
+<li><p>brm_user: Name of the OS user</p></li>
+<li><p>brm_streaming_archiver_name: Name of the WAL streaming archiver</p></li>
+<li><p>brm_debian_fix: If true repair postgresql.auto.conf after restore before restart of PostgreSQL service because the “--port” argument is missing</p></li>
+</ul>
+</li>
+</ul>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="alloy.html" class="btn btn-neutral float-left" title="3.1. alloy" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="certificate.html" class="btn btn-neutral float-right" title="3.3. certificate" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Leibniz University Hannover, Gerald Wiese.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

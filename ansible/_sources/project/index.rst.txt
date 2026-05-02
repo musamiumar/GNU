@@ -1,0 +1,17 @@
+.. SPDX-FileCopyrightText: 2023 Gerald Wiese
+..
+.. SPDX-License-Identifier: GPL-3.0-or-later
+
+Project Information
+===================
+.. toctree::
+   :maxdepth: 2
+   :caption: Contents:
+
+   trouble
+   roadmap
+   contributing
+   tests
+   resources
+   changelog
+   license

@@ -1,0 +1,51 @@
+.. SPDX-FileCopyrightText: 2023 Gerald Wiese
+..
+.. SPDX-License-Identifier: GPL-3.0-or-later
+
+test-server
+===========
+
+This role is setting up a test server for running the molecule integration tests.
+
+Virtualization is provided by Incus.
+
+A user is created to have Incus access without having root access for running the tests.
+
+From the git repository the main and latest develop branch is cloned.
+
+Both have a small and a large test suite.
+
+A shell script wraps the tests delivered by the repo in order to write emails using the result and execution time.
+
+Finally Cron jobs are created out of those tests.
+
+See also ``Examples -> Production -> Test Server``.
+
+- **Parameters**:
+
+  - ts_git_folder: Global folder to put cloned repositories and shell scripts inside.
+  - ts_target_mail: Email target for results of tests.
+  - ts_clone: Dictionary for cloning main and develop branch. Subdictionaries require URL, branch and file path for the target system.
+  - ts_tests: List of dictionaries to define different tests. Runs ``bash_script`` inside ``path``. Expects to get ``fail_log`` and ``test_log`` created.
+    Uses ``name`` and ``period`` for the cron job.
+  - ts_incus_freebsd_create_image: Create FreeBSD image in Incus if set to true (no upstream one existed when introducing this)
+  - ts_incus_freebsd_version: FreeBSD distribution version for Incus
+
+- **Defaults**:
+
+  - ts_load_proxy_envs: Load proxy environment variables if true
+  - ts_http_proxy: Address of HTTP proxy
+  - ts_https_proxy: Address of HTTPS proxy
+  - ts_no_proxy: Exceptions where not to use proxies
+
+- **Variables**:
+
+  - ts_system_packages: Packages to be installed using apt.
+  - ts_pypi_packages: Packages to be installed using pip.
+  - ts_venv: Virtual environment for pip installation, created using "python3 -m venv" approach.
+  - ts_user: Newly created user for running tests.
+  - ts_groups: Groups the user needs to be part of for creating VMs or containers.
+  - ts_incus_preseed: Command for initializing Incus after installation using the --preseed option, includes the whole configuration.
+  - ts_incus_freebsd_img_inst_name: Instance name while creating FreeBSD image
+  - ts_incus_freebsd_img_alias: Local image alias/name inside Incus
+  - ts_incus_freebsd_img_url: URL to download FreeBSD image from

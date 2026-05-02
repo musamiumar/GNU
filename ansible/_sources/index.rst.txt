@@ -1,0 +1,18 @@
+.. SPDX-FileCopyrightText: 2023 Gerald Wiese
+..
+.. SPDX-License-Identifier: GPL-3.0-or-later
+
+Welcome to GNU Health - Ansible Deployment's documentation!
+=============================================================
+
+.. toctree::
+   :maxdepth: 2
+   :numbered:
+   :caption: Contents:
+
+   overview
+   playbooks/index
+   roles/index
+   examples/index
+   security_and_sysadmin/index
+   project/index
